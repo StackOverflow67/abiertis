@@ -1,0 +1,97 @@
+#!/bin/sh
+### BEGIN INIT INFO
+# Provides:          puentis
+# Required-Start:    $network
+# Required-Stop:     $network
+# Default-Start:     2 3 4 5
+# Default-Stop:      0 1 6
+# Short-Description: HTTP -> Abertis PID -> clear MPEG-TS bridge (PUENTIS)
+### END INIT INFO
+
+NAME=puentis
+PYTHON=/usr/bin/python3
+SCRIPT=/usr/bin/puentis.py
+CHANNELS=/etc/enigma2/lista_abertis.json
+DECODER=/usr/bin/abiertis
+PIDFILE=/var/run/puentis.pid
+LOGFILE=/tmp/puentis.log
+
+test -x "$PYTHON" || exit 0
+test -r "$SCRIPT" || exit 0
+
+is_running() {
+	[ -r "$PIDFILE" ] || return 1
+	pid="$(cat "$PIDFILE" 2>/dev/null)"
+	case "$pid" in
+		''|*[!0-9]*) return 1 ;;
+	esac
+	[ -d "/proc/$pid" ] || return 1
+	tr '\000' '\n' < "/proc/$pid/cmdline" 2>/dev/null | grep -q "puentis.py" || return 1
+	kill -0 "$pid" 2>/dev/null
+}
+
+case "$1" in
+	start)
+		if is_running; then
+			echo "$NAME is already running"
+			exit 0
+		fi
+		rm -f "$PIDFILE"
+		echo "Starting $NAME"
+		echo "### starting $NAME $(date)" >> "$LOGFILE"
+		if ! start-stop-daemon -S -q -b -m -p "$PIDFILE" \
+			-x "$PYTHON" -O "$LOGFILE" -d / -- \
+			"$SCRIPT" --escuchar 127.0.0.1:6767 \
+			--origen 127.0.0.1:8001 \
+			--decodificador "$DECODER" \
+			--canales "$CHANNELS"; then
+			echo "Failed to start $NAME"
+			rm -f "$PIDFILE"
+			exit 1
+		fi
+		;;
+	stop)
+		if ! is_running; then
+			echo "$NAME is not running"
+			rm -f "$PIDFILE"
+			exit 0
+		fi
+		echo "Stopping $NAME"
+		echo "### stopping $NAME $(date)" >> "$LOGFILE"
+		start-stop-daemon -K -q -p "$PIDFILE" || true
+		i=0
+		while [ "$i" -lt 10 ]; do
+			if ! is_running; then
+				break
+			fi
+			sleep 1
+			i=$((i + 1))
+		done
+		if is_running; then
+			echo "Killing $NAME"
+			echo "### killing $NAME $(date)" >> "$LOGFILE"
+			start-stop-daemon -K -s KILL -q -p "$PIDFILE" || true
+			sleep 1
+		fi
+		rm -f "$PIDFILE"
+		;;
+	restart|force-reload)
+		"$0" stop
+		sleep 1
+		"$0" start
+		;;
+	status)
+		if is_running; then
+			echo "$NAME is running (pid $(cat "$PIDFILE"))"
+			exit 0
+		fi
+		echo "$NAME is not running"
+		exit 3
+		;;
+	*)
+		echo "Usage: $0 {start|stop|restart|force-reload|status}"
+		exit 2
+		;;
+esac
+
+exit 0
