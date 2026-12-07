@@ -410,8 +410,8 @@ Transpondedores que NO he podido bloquear o que no han funcionado en esta combin
 | Transpondedor | Parámetros (supuestos) | Diagnóstico / notas |
 |---|---|---|
 | 11342 H | 30000, 3/4 | **No lock**. Según internet es Abertis; probablemente MIS/PLS o inactivo. |
-| 12084 V (antiguo 8008) | 16900, 3/4 | No activo ~**Carrier vacío. Hace lock**, pero no se detecta nada en la señal.~ `tsanalyze` devolvia los 40 Mbps de stuffing. El feed 8008 (`0x1F48`) está en 12583 V. El TP ya NO esta activo |
-| 11496 H | 7884, 8/9 | MIS/PLS (RTPA). Fuera de la HVR-4000. |
+| 12084 V (antiguo 8008) | 16900, 3/4 | No activo ~**Carrier vacio. Hace lock**, pero no se detecta nada en la señal.~ `tsanalyze` devolvia los 40 Mbps de stuffing. El feed 8008 (`0x1F48`) está en 12583 V. El TP ya NO esta activo |
+| 11496 H | 7884, 8/9 | No esta online? Movido? MIS/PLS? (RTPA). |
 | 11422 H | 30000, 3/4, 16APSK | ¿Puede que ya no exista? 16APSK/DVB-S2X, fuera de la CX24116 (QPSK/8PSK). |
 | 11510 V | 10000, 3/4 | ¿Sin señal? Feed de Abertis Telecom no recuperado en este barrido. |
 
