@@ -34,6 +34,8 @@
 
 #include "sbox_csa.h" // SBOX_CSA.H ESTA GENERADO 100% CON IA. Se parece mucho al codigo de VideoLan. Probado.
 
+#define VERSION "v0.2T"
+
 // SIN IMPLEMENTAR
 // COSAS PARA HACER BACKUP DE TELETEXTO.
 
@@ -422,8 +424,9 @@ static void procesarExt(uint8_t *paquete) {
 }
 
 static void uso(FILE *destino) { // O poner siempre a stderr, no se.
+	fprintf(destino, "abiertis version %s\n", VERSION);
 	fprintf(destino,
-		"Uso: abiertis --pid PID --key CW [opciones] < externo.ts > interno.ts\n"
+		"uso: abiertis --pid PID --key CW [opciones] < externo.ts > interno.ts\n"
 		"\n"
 		"Abre y desencripta UN PID externo de Abertis/Cellnex de TDTSAT (Hispasat) y devuelve un DVB TS limpio.\n"
 		"Ejemplo:\n"
