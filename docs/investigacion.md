@@ -410,9 +410,7 @@ Transpondedores que NO he podido bloquear o que no han funcionado en esta combin
 | Transpondedor | Parámetros (supuestos) | Diagnóstico / notas |
 |---|---|---|
 | 11342 H | 30000, 3/4 | **No lock**. Según internet es Abertis; probablemente MIS/PLS o inactivo. |
-| 12084 V (antiguo 8008) | 16900, 3/4 | **Carrier vacío. Hace lock**, pero no se detecta nada en la señal. `tsanalyze` devuelve los 40 Mbps de stuffing. El feed 8008 (`0x1F48`) está en 12583 V. |
-| 11330 H | 9141, 3/4 | MIS/PLS (Aragón / Telecom C-LM). Fuera del DVB-S2 baseline de la HVR-4000. |
-| 11491 V | 7522, 8/9 | MIS/PLS (CMM-TV). Fuera de la HVR-4000. |
+| 12084 V (antiguo 8008) | 16900, 3/4 | No activo ~**Carrier vacío. Hace lock**, pero no se detecta nada en la señal.~ `tsanalyze` devolvia los 40 Mbps de stuffing. El feed 8008 (`0x1F48`) está en 12583 V. El TP ya NO esta activo |
 | 11496 H | 7884, 8/9 | MIS/PLS (RTPA). Fuera de la HVR-4000. |
 | 11422 H | 30000, 3/4, 16APSK | ¿Puede que ya no exista? 16APSK/DVB-S2X, fuera de la CX24116 (QPSK/8PSK). |
 | 11510 V | 10000, 3/4 | ¿Sin señal? Feed de Abertis Telecom no recuperado en este barrido. |
@@ -426,5 +424,14 @@ La antigua entrada de **12599,76 V (8009)** queda resuelta: el feed esta en **12
 | Hauppauge WinTV-HVR-4000 (PCI) | Conexant CX24116 DVB-S2 | 12 portadoras del lote, lock directo con `sat-zap`; 53 PIDs cifrados abiertos. Es el receptor principal de este documento. |
 | Dinobot 4K Twin (Enigma2, HiSilicon) | DVB-S2X, openATV | Usado históricamente para captura full-TS (`save allts`, `/proc/msp`). No es necesario para las 12 portadoras de este lote; sigue siendo útil para MIS/PLS/S2X y para comparar capturas. (Que usare en algun momento para probar las fallidas de nuevo) |
 | Varios GTMedias (Blindscanning) | Ali(????) | Busqueda de transpondedores y servicios, principal razon para actualizar 12600V, tenia señal y hacia lock, quise ver que era. |
+
+# Transpondedores confirmados especiales / No Abertis
+
+Estos transpondedores llevan canales que NO son de Abertis.
+
+| Transpondedor | Pars | Notas |
+|---|---|---|
+| 11330 H | 9141, 3/4 | Aragon TV, Radio Huesca, Teruel, Zaragoza |
+| 11491 V | 7522, 8/9 | HDCASTILLA-LAMANCHA, Radio Castilla La Mancha (4) |
 
 EN RESUMEN: Una tarjeta vieja de cojones de hace 20 años+ puede usarse para ver LA MAYORIA de TDTSAT.
