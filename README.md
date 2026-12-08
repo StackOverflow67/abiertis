@@ -61,7 +61,6 @@ Ademas de eso, no habia ninguna solucion (practica) para ver TDTSAT en PC y quer
 # TODO
 Lo que queda por hacer es;
 
-- Puente (Actualmente no lo puedo publicar por que tengo que separar claves y etc)
 - Implementar soporte LibCSADVB (De Videolan)
 
 ## Opciones
